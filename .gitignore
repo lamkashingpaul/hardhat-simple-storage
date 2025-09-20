@@ -22,3 +22,7 @@
 # VSCode settings
 .vscode/*
 !.vscode/extensions.json
+
+# Environment files
+.env*
+!.env.example
