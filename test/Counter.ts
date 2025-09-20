@@ -1,16 +1,17 @@
 import { expect } from "chai";
+import { EventLog } from "ethers";
 import { network } from "hardhat";
 
 const { ethers } = await network.connect();
 
-describe("Counter", function () {
-  it("Should emit the Increment event when calling the inc() function", async function () {
+describe("Counter", () => {
+  it("Should emit the Increment event when calling the inc() function", async () => {
     const counter = await ethers.deployContract("Counter");
 
     await expect(counter.inc()).to.emit(counter, "Increment").withArgs(1n);
   });
 
-  it("The sum of the Increment events should match the current value", async function () {
+  it("The sum of the Increment events should match the current value", async () => {
     const counter = await ethers.deployContract("Counter");
     const deploymentBlockNumber = await ethers.provider.getBlockNumber();
 
@@ -28,7 +29,9 @@ describe("Counter", function () {
     // check that the aggregated events match the current value
     let total = 0n;
     for (const event of events) {
-      total += event.args.by;
+      if (event instanceof EventLog) {
+        total += event.args.by;
+      }
     }
 
     expect(await counter.x()).to.equal(total);
