@@ -20,6 +20,9 @@ importers:
       '@nomicfoundation/hardhat-toolbox-mocha-ethers':
         specifier: ^3.0.2
         version: 3.0.2(a50734a316e6741bc2df1ed0830c158a)
+      '@nomicfoundation/hardhat-verify':
+        specifier: ^3.0.8
+        version: 3.0.8(hardhat@3.1.3)
       '@types/chai':
         specifier: ^4.2.0
         version: 4.3.20
