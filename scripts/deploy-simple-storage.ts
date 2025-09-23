@@ -12,7 +12,16 @@ await simpleStorage.waitForDeployment();
 
 console.log("Simple Storage address:", await simpleStorage.getAddress());
 
-if (networkConfig.chainId !== 31337 && process.env.ETHERSCAN_API_KEY) {
+const localChainIds = [
+  31337, // Default Hardhat network chain ID
+  1337, // Common local development chain ID
+];
+const networkChainId = networkConfig.chainId;
+if (
+  networkChainId !== undefined &&
+  !localChainIds.includes(networkChainId) &&
+  process.env.ETHERSCAN_API_KEY
+) {
   // Wait for 6 confirmations before verification
   await simpleStorage.deploymentTransaction()?.wait(6);
   console.log("Verifying contract on Etherscan...");
