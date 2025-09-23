@@ -1,10 +1,18 @@
 import "dotenv/config";
 import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
 import hardhatVerify from "@nomicfoundation/hardhat-verify";
-import { configVariable, defineConfig } from "hardhat/config";
+import { configVariable, defineConfig, task } from "hardhat/config";
+
+const printAccounts = task("accounts", "Prints the list of accounts")
+  .setAction(() => import("./tasks/accounts.js"))
+  .build();
+const printBlockNumber = task("block-number", "Prints the current block number")
+  .setAction(() => import("./tasks/block-number.js"))
+  .build();
 
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthersPlugin, hardhatVerify],
+  tasks: [printAccounts, printBlockNumber],
   solidity: {
     profiles: {
       default: {

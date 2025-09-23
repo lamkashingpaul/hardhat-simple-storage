@@ -13,6 +13,7 @@ await simpleStorage.waitForDeployment();
 console.log("Simple Storage address:", await simpleStorage.getAddress());
 
 if (networkConfig.chainId !== 31337 && process.env.ETHERSCAN_API_KEY) {
+  // Wait for 6 confirmations before verification
   await simpleStorage.deploymentTransaction()?.wait(6);
   console.log("Verifying contract on Etherscan...");
   await verifyContract(
@@ -26,3 +27,13 @@ if (networkConfig.chainId !== 31337 && process.env.ETHERSCAN_API_KEY) {
 }
 
 console.log("Deployment script completed.");
+
+const currentValue = await simpleStorage.retrieve();
+console.log("Current Value:", currentValue.toString());
+
+const tx = await simpleStorage.store(42);
+await tx.wait();
+console.log("Stored new value: 42");
+
+const updatedValue = await simpleStorage.retrieve();
+console.log("Updated Value:", updatedValue.toString());
